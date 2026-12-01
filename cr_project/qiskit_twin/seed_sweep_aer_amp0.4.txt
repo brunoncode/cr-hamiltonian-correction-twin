@@ -1,0 +1,4 @@
+Seed sweep, device = aer, control amplitude 0.4, 8 runs
+True device: ZX -0.824 MHz, CNOT at 161 ns
+Z-only fit:  ZX -1.290 to 0.053 MHz, CNOT 96 to 182 ns
+With X/Y:    ZX -0.832 to -0.820 MHz, CNOT 160 to 162 ns

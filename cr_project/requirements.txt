@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+qiskit>=2.0
+qiskit-aer
+# optional, pulse-level cross-check (archived 2025-10-31):
+# qiskit-dynamics==0.6.0
