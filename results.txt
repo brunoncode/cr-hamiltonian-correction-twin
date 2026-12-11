@@ -1,0 +1,38 @@
+Twin experiment for arXiv:2505.02679 (simulated device)
+Model:  fC=4.95 GHz, fT=4.85 GHz, alpha=-330 MHz, J=2.50 MHz
+Truth:  J=2.875 MHz, drive crosstalk 5% at 0.60 rad, readout P(1|0)=0.012, P(0|1)=0.03, 4000 shots
+Pulses: Gaussian-square, 85.3 to 625.8 ns, 20 durations; train on first 10, validate on last 10
+
+
+Validation loss: paper's L1, summed over 10 held-out durations x 2 initial states
+  A_C  uncorrected  paper-style  readout-aware  + tomography  shot floor
+  0.1       11.198        1.377          1.424         0.457       0.226
+  0.2       18.038        2.532          2.090         0.326       0.262
+  0.3       11.761        4.538          0.521         0.287       0.235
+  0.4       10.882        1.372          0.350         0.253       0.250
+  0.5       19.582        1.461          0.329         0.244       0.259
+  0.6       22.148        1.167          0.367         0.261       0.259
+(divide by 20 for the average error per probability vector)
+
+What the data can pin down: how fast the target rotates for each control state
+|r_c| in MHz (control in |0> and |1>), and the static ZZ shift in kHz
+(pop = readout-aware population fit, tomo = with X/Y-basis data)
+  A_C  |r0| unc     pop    tomo    true    |r1| unc     pop    tomo    true
+  0.1     0.125   0.630   0.574   0.154       0.233   1.059   1.657   0.495
+  0.2     0.250   0.808   0.619   0.309       0.467   1.201   0.633   0.990
+  0.3     0.375   1.291   0.368   0.463       0.700   1.831   1.523   1.486
+  0.4     0.500   0.895   0.789   0.618       0.934   2.536   1.964   1.981
+  0.5     0.624   0.439   1.265   0.772       1.167   3.274   2.239   2.476
+  0.6     0.749   1.408   1.256   0.926       1.401   2.594   3.225   2.971
+Static ZZ (kHz): model 83, truth 110; pop fits -4249, -1418, -2798, 291, -941, 603; tomo fits -4416, -850, 755, 742, 407, -1113
+
+What the data cannot pin down: the AXIS of the target rotation
+rotation-axis angle arg(r_c) in degrees (populations alone are blind to it)
+  0.1  r0: pop   -63.2 tomo   134.6 true   -66.0   r1: pop   155.1 tomo    44.3 true   -16.6
+  0.2  r0: pop   119.0 tomo   -52.6 true   -66.0   r1: pop    75.8 tomo    -6.6 true   -16.6
+  0.3  r0: pop   -50.0 tomo    -7.5 true   -66.0   r1: pop  -113.6 tomo   -32.6 true   -16.6
+  0.4  r0: pop   -69.6 tomo   -72.2 true   -66.0   r1: pop   -46.4 tomo   -11.3 true   -16.6
+  0.5  r0: pop  -143.2 tomo   -69.3 true   -66.0   r1: pop   -17.8 tomo    -6.3 true   -16.6
+  0.6  r0: pop   -49.0 tomo   -87.8 true   -66.0   r1: pop   177.0 tomo    -7.8 true   -16.6
+
+Held-out initial states |01>,|11> at A_C=0.4, all 20 durations: L1 uncorrected 27.751, corrected 2.958, floor 0.517

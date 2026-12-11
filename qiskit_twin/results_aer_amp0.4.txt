@@ -1,0 +1,20 @@
+Gate-level twin experiment, device = aer, control amplitude 0.4
+120 circuits x 4000 shots; readout P(1|0) = 0.012, P(0|1) = 0.03
+
+Pauli rates (MHz)
+ term     true    model  fit Z-only  fit +X/Y
+   IX    1.075    0.217      -0.748     1.078
+   IY    0.564    0.000       0.216     0.552
+   ZX   -0.824   -0.717       1.229    -0.825
+   ZY   -0.000    0.000       0.173     0.011
+   ZZ    0.028    0.021      -0.051     0.026
+
+Validation loss on Z-basis data (paper's L1, last 10 durations x 2 states)
+  uncorrected 9.955 | fit Z-only 0.262 | fit +X/Y 0.211 | shot-noise floor 0.224
+
+Gate design: pulse length that each model says gives a CNOT-equivalent gate
+        true device:  161.0 ns; distance from CNOT on the true device 0.000, Weyl (a,b,c) on device = (0.783, 0.000, 0.000)
+  uncorrected model:  174.0 ns; distance from CNOT on the true device 0.031, Weyl (a,b,c) on device = (0.735, 0.000, 0.000)
+        fit, Z only:  102.0 ns; distance from CNOT on the true device 0.788, Weyl (a,b,c) on device = (0.516, 0.000, 0.000)
+      fit, with X/Y:  161.0 ns; distance from CNOT on the true device 0.000, Weyl (a,b,c) on device = (0.783, 0.000, 0.000)
+  (distance = |G1| + |G2 - 1| from the Makhlin invariants; 0 = exactly CNOT-equivalent)
